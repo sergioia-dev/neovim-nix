@@ -28,7 +28,6 @@
           toggable-term-nvim = final.callPackage ./derivations/toggable-term-nvim { };
           taskwarrior-nvim = final.callPackage ./derivations/taskwarrior-nvim { };
           vim-dadbod-manager = final.callPackage ./derivations/vim-dadbod-manager { };
-          PR-nvim = final.callPackage ./derivations/PR-nvim { };
         };
       };
 
@@ -47,10 +46,6 @@
         let
           pkgs = nixpkgs.legacyPackages.${system}.extend pluginDerivationsOverlay;
           pkgs-unstable = nixpkgs-unstable.legacyPackages.${system}.extend pluginDerivationsOverlay;
-
-          azure-cli-with-devops = pkgs.azure-cli.withExtensions [
-            pkgs.azure-cli.extensions.azure-devops
-          ];
         in
         let
           LSPs = with pkgs; [
@@ -83,9 +78,6 @@
             fzf
             sqlview # sqlv, the "Schema viewer" backend in the vim-dadbod-manager drawer
             taskwarrior3
-            gh
-            glab
-            azure-cli-with-devops
           ];
 
         in
