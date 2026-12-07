@@ -8,7 +8,7 @@ require("toggable_term").setup({
 
 	-- Start a program in a terminal the first time it is created, then reuse that
 	-- session on every later toggle:
-	vertical_init = "pi",
+	-- vertical_init = "pi",
 	-- Start it in the background instead, when the plugin is set up: the terminal
 	-- is created hidden and `pi` is already running when it is first toggled, so
 	-- the window opens on the program instead of a fresh shell:
@@ -23,7 +23,7 @@ require("toggable_term").setup({
 	-- horizontal_size = 30, -- 30 lines tall
 	-- float_width = 90, -- 50 columns wide
 	-- float_height = 50, -- 50 lines tall
-	vertical_close_on_focus_loss = false,
+	vertical_close_on_focus_loss = true,
 	horizontal_close_on_focus_loss = true,
 	float_close_on_focus_loss = true,
 

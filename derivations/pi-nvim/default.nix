@@ -24,12 +24,12 @@
 # here and the gitlink in the superproject in the same change.
 vimUtils.buildVimPlugin {
   pname = "pi-nvim";
-  version = "v0.2.7";
+  version = "0.2.9";
   src = fetchFromGitHub {
     owner = "sergioia-dev";
     repo = "pi-nvim";
-    rev = "feat/transport-notifications";
-    sha256 = "sha256-3FFj0uXBO2E6FoPLubDWsITIR3g/0+cN/ukAlfsOUns=";
+    rev = "main";
+    sha256 = "sha256-wtkFkdC89UaeXSiU+bzEn3EM8QuwEjBfamu3KNMOptM=";
   };
   meta.description = "Bridge between pi coding agent and Neovim";
 }

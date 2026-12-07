@@ -22,7 +22,7 @@
 #   nix build --no-link .#sql-mer-tui   # reports the real src/cargo hashes
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sqlview";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "sergioia-dev";
@@ -31,12 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # trustServerCertificate) reach tiberius; it stays reachable from `main`
     # once the fix/mssql-url-query-params branch is merged.
     rev = "main";
-    hash = "sha256-Cnue1df5bkKmvT0EWJ0tWzhbKZaMNTFek1O145V95kU=";
+    hash = "sha256-a72Z0ovl45limIGTn+Ea8yAiHldq5Ry230g0WXb3Cls=";
   };
 
   # Cargo.lock is committed upstream, so the classic cargoHash path uses it
   # directly; no lock file has to be vendored into this directory.
-  cargoHash = "sha256-n50FG9lLxFkyIu/agE0zQ1ifOAig34LDX0H4/kMhCoM=";
+  cargoHash = "sha256-1e/ufguRzQp5Tmunqn7t1/XZHoE6BHYB+mVDW1UzbYI=";
 
   nativeBuildInputs = [ pkg-config ];
 
