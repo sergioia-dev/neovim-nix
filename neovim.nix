@@ -7,8 +7,6 @@
   vimPlugins,
   configuration,
   runtimeDependencies,
-  pkgs,
-  pkgs-unstable,
 }:
 let
 
@@ -44,7 +42,7 @@ let
     vimPlugins.noice-nvim
     vimPlugins.smear-cursor-nvim
     vimPlugins.kulala-nvim
-    vimPlugins.nix-develop-nvim
+    vimPlugins.nix-nvim
     vimPlugins.pi-nvim
     vimPlugins.marks-nvim
     vimPlugins.mini-files
@@ -57,7 +55,6 @@ let
     vimPlugins.toggable-term-nvim
     vimPlugins.taskwarrior-nvim
     vimPlugins.vim-fugitive
-    vimPlugins.PR-nvim
     configuration
   ];
 

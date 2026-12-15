@@ -2,7 +2,7 @@
   description = "My Neovim configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
@@ -22,6 +22,7 @@
         sqlview = final.callPackage ./derivations/sqlview { };
 
         vimPlugins = prev.vimPlugins // {
+          nix-nvim = final.callPackage ./derivations/nix-nvim { };
           pi-nvim = final.callPackage ./derivations/pi-nvim { };
           net_picker = final.callPackage ./derivations/net_picker { };
           code-helper-nvim = final.callPackage ./derivations/code-helper-nvim { };
@@ -49,7 +50,7 @@
         in
         let
           LSPs = with pkgs; [
-            typescript-go
+            typescript
             lua-language-server
             vscode-langservers-extracted
             docker-language-server
@@ -88,7 +89,6 @@
               cp -r ${./configuration}/* $out
             '';
             runtimeDependencies = LSPs ++ formatters ++ pluginDependencies;
-            inherit pkgs-unstable;
           };
         }
       );
@@ -112,14 +112,17 @@
         in
         {
           default = pkgs.mkShell {
+            buildInputs = [
+              pkgs.luajit
+            ];
+          };
+
+          test = pkgs.mkShell {
             # The CLI login is the only thing nvim-pr needs; keeping the three
             # providers' CLIs here lets `:PR create` be tried from `nix develop`
             # without the nvim wrapper bundling them.
             buildInputs = [
-              pkgs.luajit
-              pkgs.gh
-              pkgs.glab
-              (pkgs.azure-cli.withExtensions [ pkgs.azure-cli.extensions.azure-devops ])
+              pkgs.nodejs
             ];
           };
         }

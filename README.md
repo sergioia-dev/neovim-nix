@@ -11,7 +11,7 @@ whole setup is wired together as a single `neovim-custom` derivation.
 
 | Language | Language server | Enabled when |
 | --- | --- | --- |
-| TypeScript / JavaScript | `tsgo` | `node`, `bun` or `deno` is on `PATH` |
+| TypeScript / JavaScript | `tsc` | `node`, `bun` or `deno` is on `PATH` |
 | Lua | `lua-language-server` | `lua` or `luajit` is on `PATH` |
 | Nix | `nixd` | `nixd` is on `PATH` |
 | Java | `jdtls` | `JAVA_HOME` is set (`LOMBOK_JAR` adds the javaagent) |
