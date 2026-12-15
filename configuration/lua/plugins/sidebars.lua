@@ -22,11 +22,6 @@ local DADBOD_CLIENTS = {
 -- Cache for client availability (set once on module load)
 local dadbod_client_available = nil
 
-local mini_files = require("plugins.mini-files")
-local minifiles_toggle = mini_files.minifiles_toggle
-local minifiles_close = mini_files.minifiles_close
-local minifiles_is_open = mini_files.minifiles_is_open
-
 local function check_dadbod_clients()
 	if dadbod_client_available ~= nil then
 		return dadbod_client_available
@@ -79,6 +74,20 @@ local function focus_non_terminal_window()
 	end
 end
 
+-- Optional plugins may not be on the runtimepath yet, so these helpers skip
+-- them instead of forcing a lazy plugin to load just to close it.
+local function close_terminal()
+	if package.loaded["toggable_term"] then
+		require("toggable_term").close_terminal()
+	end
+end
+
+local function close_minifiles()
+	if package.loaded["mini.files"] then
+		require("plugins.mini-files").minifiles_close()
+	end
+end
+
 -- Close any other sidebar (DBUI, terminal, or mini.files) so only one sidebar is visible at a time.
 -- Safe to call from other modules; does nothing if no other sidebar is open.
 function M.close_other_sidebars()
@@ -88,10 +97,10 @@ function M.close_other_sidebars()
 		vim.cmd("DBManagerToggle")
 	end
 
-	minifiles_close()
+	close_minifiles()
 
 	-- Close the terminal too, so only one sidebar is visible at a time
-	require("toggable_term").close_terminal()
+	close_terminal()
 end
 
 -- Called by <leader>fm. Toggles the mini.files explorer, following the same
@@ -101,23 +110,25 @@ end
 function M.toggle_minifiles()
 	focus_non_terminal_window()
 
+	local mini_files = require("plugins.mini-files")
+
 	-- Toggle off: mini.files is already the visible sidebar
-	if minifiles_is_open() then
-		minifiles_close()
+	if mini_files.minifiles_is_open() then
+		mini_files.minifiles_close()
 		return
 	end
 
 	-- Toggle on: close DBUI / terminals first, then open the explorer
 	M.close_other_sidebars()
 
-	minifiles_toggle()
+	mini_files.minifiles_toggle()
 end
 
 -- Called by <F1>. Toggles vim-dadbod UI only if database clients are available.
 -- Closes mini.files if it is open, so only one database sidebar is visible at a time.
 function M.toggle_dadbod()
 	focus_non_terminal_window()
-	require("toggable_term").close_terminal()
+	close_terminal()
 
 	if is_dadbod_open() then
 		vim.cmd("DBManagerToggle")
@@ -130,7 +141,15 @@ function M.toggle_dadbod()
 	end
 
 	-- Close mini.files only now (never open it) so DBUI is the only sidebar
-	minifiles_close()
+	close_minifiles()
+
+	-- The dadbod globals must be set before the plugins are sourced, so load
+	-- them here rather than at startup.
+	require("plugins.vimdadbod")
+	local lazy = require("plugins.lazy")
+	lazy.load("vim-dadbod")
+	lazy.load("vim-dadbod-completion")
+	lazy.load("vim-dadbod-manager")
 
 	vim.cmd("DBManagerToggle")
 end

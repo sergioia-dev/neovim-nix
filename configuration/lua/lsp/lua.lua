@@ -1,10 +1,8 @@
 
--- Set configuration for typescript language server
+-- The Nix wrapper puts lua-language-server on PATH, so enable unconditionally.
 vim.lsp.config('lua_ls', {
   cmd = { 'lua-language-server' },
   filetypes = { 'lua' },
 })
 
-if vim.fn.executable("lua") == 1 or vim.fn.executable("luajit") == 1 then
-  vim.lsp.enable('lua_ls')
-end
+vim.lsp.enable('lua_ls')

@@ -1,6 +1,8 @@
 local M = {}
 
 function M.setup()
+	-- The Nix wrapper supplies every server on PATH, so each module enables
+	-- its LSP unconditionally.
 	-- Load all configuration parts
 	require("lsp.typescript")
 	require("lsp.lua")

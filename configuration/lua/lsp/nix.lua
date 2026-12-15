@@ -19,6 +19,4 @@ vim.lsp.config("nixd", {
 	},
 })
 
-if vim.fn.executable("nixd") == 1 then
-	vim.lsp.enable("nixd")
-end
+vim.lsp.enable("nixd")
