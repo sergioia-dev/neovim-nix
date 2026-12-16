@@ -10,9 +10,9 @@ vimUtils.buildVimPlugin {
   src = fetchFromGitHub {
     owner = "sergioia-dev";
     repo = "nix.nvim";
-    rev = "52e955706a775caac6c70217280d8aa632682ca7";
-    hash = "sha256-Yci6TqNfhzQyxRMtJS7s3QwPENfg0zioiiTLab2DMhc=";
+    rev = "6a1ebe8577025b2b39f3b2b4689762e2f8989614";
+    hash = "sha256-369ot1QNUMRxr7jYKXTKqmshTnADCZzMQpioX0dj8Qk=";
   };
-  meta.description = "`nix develop` and `nix shell` integration for Neovim";
+  meta.description = "`nix develop`, `nix shell`, and `nix build` integration for Neovim";
   doCheck = false;
 }

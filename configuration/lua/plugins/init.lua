@@ -18,7 +18,6 @@ function M.setup()
 	local lazy = require("plugins.lazy")
 	lazy.ft({ "http", "rest" }, "kulala.nvim", "plugins.kulala")
 	lazy.ft("markdown", "render-markdown.nvim", "plugins.render-markdown")
-	lazy.ft("nix", "nix-nvim")
 
 	-- The dadbod globals must be set before the plugins are sourced.
 	vim.api.nvim_create_autocmd("FileType", {

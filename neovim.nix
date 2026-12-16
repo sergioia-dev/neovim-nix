@@ -41,6 +41,7 @@ let
     vimPlugins.nvim-web-devicons
     vimPlugins.vim-fugitive
     configuration
+    vimPlugins.nix-nvim
   ];
 
   optPlugins = [
@@ -58,7 +59,6 @@ let
     vimPlugins.fzf-lua
     vimPlugins.pi-nvim
     vimPlugins.code-helper-nvim
-    vimPlugins.nix-nvim
   ];
 
   foldPlugins = builtins.foldl' (
