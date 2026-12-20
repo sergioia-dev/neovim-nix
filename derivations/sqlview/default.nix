@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # trustServerCertificate) reach tiberius; it stays reachable from `main`
     # once the fix/mssql-url-query-params branch is merged.
     rev = "main";
-    hash = "sha256-a72Z0ovl45limIGTn+Ea8yAiHldq5Ry230g0WXb3Cls=";
+    hash = "sha256-EjriWzAlbcC2JjaTRVPi5JXeeB99jnqYaqH3Yo927rg=";
   };
 
   # Cargo.lock is committed upstream, so the classic cargoHash path uses it
