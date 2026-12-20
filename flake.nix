@@ -53,7 +53,6 @@
             typescript
             lua-language-server
             vscode-langservers-extracted
-            docker-language-server
             jdt-language-server
             bash-language-server
             nixd
@@ -114,15 +113,6 @@
           default = pkgs.mkShell {
             buildInputs = [
               pkgs.luajit
-            ];
-          };
-
-          test = pkgs.mkShell {
-            # The CLI login is the only thing nvim-pr needs; keeping the three
-            # providers' CLIs here lets `:PR create` be tried from `nix develop`
-            # without the nvim wrapper bundling them.
-            buildInputs = [
-              pkgs.nodejs
             ];
           };
         }
