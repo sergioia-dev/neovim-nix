@@ -7,12 +7,8 @@
   vimPlugins,
   configuration,
   runtimeDependencies,
-}:
-let
-
-  packageName = "custom";
-
-  startPlugins = [
+  packageName ? "custom",
+  startPlugins ? [
     vimPlugins.lualine-nvim
     vimPlugins.nvim-autopairs
     vimPlugins.luasnip
@@ -42,9 +38,8 @@ let
     vimPlugins.vim-fugitive
     configuration
     vimPlugins.nix-nvim
-  ];
-
-  optPlugins = [
+  ],
+  optPlugins ? [
     vimPlugins.neogit
     vimPlugins.diffview-nvim
     vimPlugins.vim-dadbod
@@ -59,7 +54,9 @@ let
     vimPlugins.fzf-lua
     vimPlugins.pi-nvim
     vimPlugins.code-helper-nvim
-  ];
+  ],
+}:
+let
 
   foldPlugins = builtins.foldl' (
     acc: next:
@@ -75,7 +72,7 @@ let
   # Dependencies of lazy plugins go on `runtimepath` at startup; the lazy
   # plugins themselves stay in `opt` until `:packadd`.
   optDeps = builtins.filter (plugin: !(builtins.elem plugin optPlugins)) optPluginsWithDeps;
-  startPluginsWithDeps = lib.unique (foldPlugins (startPlugins ++ optDeps));
+  startPluginsWithDeps = lib.unique (foldPlugins (startPlugins ++ [ configuration ] ++ optDeps));
   lazyOptPlugins = builtins.filter (plugin: !(builtins.elem plugin startPluginsWithDeps)) optPluginsWithDeps;
 
   packpath = runCommandLocal "packpath" { } ''
@@ -91,7 +88,7 @@ let
   '';
 in
 symlinkJoin {
-  name = "neovim-custom";
+  name = "neovim-${packageName}";
   paths = [ neovim-unwrapped ];
   nativeBuildInputs = [ makeWrapper ];
   postBuild = ''
@@ -99,7 +96,7 @@ symlinkJoin {
       --add-flags '-u NORC' \
       --add-flags '--cmd' \
       --add-flags "'set packpath^=${packpath} | set runtimepath^=${packpath}'" \
-      --set-default NVIM_APPNAME nvim-custom \
+      --set-default NVIM_APPNAME nvim-${packageName} \
       --prefix PATH : ${lib.makeBinPath runtimeDependencies}
   '';
 }

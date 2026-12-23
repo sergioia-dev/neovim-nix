@@ -89,6 +89,36 @@
             '';
             runtimeDependencies = LSPs ++ formatters ++ pluginDependencies;
           };
+
+          minimal = pkgs.callPackage ./neovim.nix {
+            packageName = "minimal";
+            configuration = pkgs.runCommandLocal "configuration-minimal" { } ''
+              mkdir -p $out
+              cp -r ${./configuration-minimal}/* $out
+            '';
+            startPlugins = with pkgs.vimPlugins; [
+              fzf-lua
+              catppuccin-nvim
+              lualine-nvim
+              mini-files
+              nix-nvim
+              gitsigns-nvim
+              vim-fugitive
+              nvim-lspconfig
+            ];
+            optPlugins = with pkgs.vimPlugins; [
+              vim-dadbod
+              vim-dadbod-manager
+              vim-dadbod-completion
+            ];
+            runtimeDependencies = with pkgs; [
+              nixd
+              nixfmt
+              fzf
+              ripgrep
+              git
+            ];
+          };
         }
       );
 
